@@ -38,7 +38,11 @@ CAR_BOOST_ACCELERATION = 0.15  # Poussée en plus à chaque frame pendant le boo
 CAR_BOOST_MAX_SPEED = 9.0      # Vitesse max pendant le boost (6.0 sans boost)
 CAR_BOOST_FADE = 0.1           # Perte de vitesse par frame après le boost, jusqu'à la vitesse max normale
 
+CAR_COLORS = ((255, 0, 0), (40, 120, 255))  # 6.2 Rouge et bleu pour les voitures
+
+
 class GameState:
+    COLOR_SELECTION = "color_selection"
     MENU = "menu"
     RACING = "racing"
     CIRCUIT_SELECTION = "circuit_selection"  # 1 Le joueur choisit son circuit avant la course

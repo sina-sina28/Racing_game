@@ -1,7 +1,7 @@
 import pygame
 from constants import (
     WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE,
-    COLOR_BG, COLOR_TEXT, COLOR_ACCENT, COLOR_PANEL, COLOR_PANEL_BORDER,
+    CAR_COLORS, COLOR_BG, COLOR_TEXT, COLOR_ACCENT, COLOR_PANEL, COLOR_PANEL_BORDER,
     GameState
 )
 from model.game_model import GameModel
@@ -28,7 +28,11 @@ class GameView:
         if model.state == GameState.MENU:
             self._draw_menu(model)
         elif model.state == GameState.CIRCUIT_SELECTION:
-            self._draw_circuit_selection(model)                # 1 On affiche les deux circuits
+            self._draw_selection("Choix du circuit", model.circuit_names, model.selected_circuit)
+        elif model.state == GameState.COLOR_SELECTION:
+            player = model.color_player
+            self._draw_selection(f"Couleur de J{player + 1}", ("Rouge", "Bleu"),
+                                 model.color_choices[player], CAR_COLORS)
 
         elif model.state in (GameState.RACING, GameState.FINISHED):  # 4.3 On garde la piste visible à la fin
             self._draw_racing(model)
@@ -58,22 +62,21 @@ class GameView:
     def _draw_menu(self, model: GameModel) -> None:
         self.screen.blit(self.menu_accueil, (0, 0))  # 2.1 On affiche l’image du menu
 
-    def _draw_circuit_selection(self, model: GameModel) -> None:
-        """Affiche les deux circuits et montre lequel est choisi."""
-
+    def _draw_selection(self, heading, options, choice, swatches=None):
+        # 6.2 Les deux menus utilisent le même fond et le même cadre animé.
         self.screen.blit(self.fond_circuits, (0, 0))  # 3.4 On dessine la piste derrière les boutons
 
         cx = WINDOW_WIDTH // 2                                  # 1 On prend le milieu de l’écran
 
-        title = self.police_titre.render("Choix du circuit", True, (255, 207, 66))
+        title = self.police_titre.render(heading, True, (255, 207, 66))
 
         self.screen.blit(title, title.get_rect(center=(cx, 160)))
 
-        ecart = model.selected_circuit - self.position_cadre
+        ecart = choice - self.position_cadre
         self.position_cadre += ecart * 0.2              # 3.4 À chaque image, le cadre se rapproche du circuit choisi
 
-        for index, name in enumerate(model.circuit_names):
-            selected = index == model.selected_circuit                 # 1 On regarde si ce circuit est choisi
+        for index, name in enumerate(options):
+            selected = index == choice                 # 1 On regarde si ce circuit est choisi
             color = COLOR_ACCENT if selected else COLOR_TEXT
 
             rect = pygame.Rect(cx - 145, 300 + index * 82, 290, 50)
@@ -81,6 +84,8 @@ class GameView:
             pygame.draw.rect(bouton, (22, 20, 48, 165), bouton.get_rect(), border_radius=10)
             self.screen.blit(bouton, rect)  # 3.4 On voit encore la piste à travers le bouton
             pygame.draw.rect(self.screen, (67, 170, 202), rect, 2, border_radius=10)
+            if swatches:
+                pygame.draw.circle(self.screen, swatches[index], (rect.left + 32, rect.centery), 10)
             label = self.font.render(name, True, color)
             self.screen.blit(label, label.get_rect(center=rect.center))
 

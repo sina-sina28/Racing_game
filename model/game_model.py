@@ -1,4 +1,4 @@
-from constants import GameState
+from constants import CAR_COLORS, GameState
 
 from model.car import Car
 from model.circuit import Circuit
@@ -26,6 +26,8 @@ class GameModel:
         )
 
         self.selected_circuit = 0
+        self.color_player = 0
+        self.color_choices = [0, 1]  # 6.2 J1 commence en rouge et J2 en bleu
 
         self.circuit = None
 
@@ -157,9 +159,9 @@ class GameModel:
 
         row_2, col_2 = self.circuit.start_positions[2]
 
-        self.car = Car(col_1, row_1)
+        self.car = Car(col_1, row_1, CAR_COLORS[self.color_choices[0]])
 
-        self.car_2 = Car(col_2, row_2)
+        self.car_2 = Car(col_2, row_2, CAR_COLORS[self.color_choices[1]])
 
         # Enregistre les positions et orientations initiales.
         self._save_checkpoint_state(1, self.car)

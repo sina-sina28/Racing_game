@@ -48,6 +48,9 @@ class GameController:
         elif state == GameState.CIRCUIT_SELECTION:  # 1 Gere les touches de l’ecran de selection
             self.handle_circuit_selection_key(key)
 
+        elif state == GameState.COLOR_SELECTION:
+            self.handle_color_selection_key(key)
+
         elif state == GameState.RACING:
             if key == pygame.K_ESCAPE:
                 self.model.state = GameState.PAUSED  # 2 Échap met la course en pause
@@ -124,6 +127,27 @@ class GameController:
 
         elif key == pygame.K_RETURN:
 
+            self.model.color_player = 0
+            self.model.state = GameState.COLOR_SELECTION  # 6.2 On choisit les couleurs avant la course
+        elif key == pygame.K_ESCAPE:
+            self.model.state = GameState.MENU
+
+    def handle_color_selection_key(self, key: int):
+        player = self.model.color_player
+        if key == pygame.K_UP:
+            self.model.color_choices[player] = 0
+        elif key == pygame.K_DOWN:
+            self.model.color_choices[player] = 1
+        elif key == pygame.K_ESCAPE:
+            if player == 1:
+                self.model.color_player = 0
+            else:
+                self.model.state = GameState.CIRCUIT_SELECTION
+        elif key == pygame.K_RETURN:
+            if player == 0:
+                self.model.color_player = 1  # 6.2 Au tour de J2 de choisir
+                return
+
             # Check whether the selected circuit is implemented.
             if not self.model.load_circuit():
 
@@ -151,10 +175,6 @@ class GameController:
 
             # Start the race.
             self.model.state = GameState.RACING
-
-        elif key == pygame.K_ESCAPE:
-
-            self.model.state = GameState.MENU
 
     def update(self) -> None:
         if self.model.state != GameState.RACING:

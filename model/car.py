@@ -1,7 +1,7 @@
 import pygame
 import math
 from constants import (
-    CAR_ACCELERATION, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE,
+    CAR_COLORS, CAR_ACCELERATION, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE,
     CAR_BRAKE,CAR_REVERSE_ACCELERATION, CAR_MAX_SPEED, CAR_MAX_REVERSE_SPEED, CAR_FRICTION,
     CAR_MAX_STEERING, CAR_STEER_STEP, CAR_STEER_RETURN, CAR_TURN_FACTOR,
     CAR_DRIFT_REALIGN, CAR_DRIFT_END_ANGLE, CAR_MIN_DRIFT_SPEED,
@@ -13,7 +13,7 @@ from constants import (
 class Car:
     """Voiture d'un joueur : position, vitesse, orientation, adhérence et dérapage."""
 
-    def __init__(self, start_col: int, start_row: int):
+    def __init__(self, start_col: int, start_row: int, color=CAR_COLORS[0]):
         """Crée une voiture à l'arrêt, au centre de la case de départ.
 
         Args:
@@ -37,6 +37,7 @@ class Car:
         self.traction: float = DEFAULT_TRACTION
         self.seuil_derapage: float = DEFAULT_SEUIL_DERAPAGE
         self.frottement_derapage: float = DEFAULT_FROTTEMENT_DERAPAGE
+        self.color = color
         self.sprite = self.build_sprite()
 
     # --- Commandes du joueur ---
@@ -232,7 +233,7 @@ class Car:
         """
         # La voiture regarde vers la droite : sa longueur (CAR_HEIGHT) est sur l'axe x
         surf = pygame.Surface((CAR_HEIGHT, CAR_WIDTH), pygame.SRCALPHA)
-        pygame.draw.rect(surf, (255, 0, 0), (0, 0, CAR_HEIGHT, CAR_WIDTH), border_radius=5)
+        pygame.draw.rect(surf, self.color, (0, 0, CAR_HEIGHT, CAR_WIDTH), border_radius=5)
         # Bande jaune à l'avant, pour voir dans quel sens la voiture pointe
         pygame.draw.rect(surf, (255, 220, 0), (CAR_HEIGHT - 10, 4, 6, CAR_WIDTH - 8))
         return surf
