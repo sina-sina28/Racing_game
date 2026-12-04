@@ -165,6 +165,12 @@ J’en ai retenu une méthode de débogage : partir d’une action précise du j
 
 ## Utilisation des outils d'IA
 
+
+### Walid HERAZ - Partie B (Circuit): 
+
+ChatGPT m’a aidé à construire l’architecture globale du circuit et à identifier les paramètres et les fonctions que je devais ajouter. Il m’a aussi aidé à corriger quelques bugs à certains endroits. Et bien sûr, il y a eu le fameux : « Explique-moi ça comme si j’avais 5 ans » pour me simplifier les choses.
+
+
 ### Guerda Walid — Partie C (interface)
 
 J’ai utilisé ChatGPT pour mieux comprendre le sujet du projet. Il m’a expliqué en détail le code fourni et m’a aidé à découper ma partie en petites étapes pour que je puisse les réaliser et les tester une par une.
