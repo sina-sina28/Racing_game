@@ -90,6 +90,10 @@ La logique de déplacement se trouve dans la classe Car (model/car.py). Pour gé
 
 InputHandler lit les touches et GameController transmet les actions du joueur à la voiture, par exemple pour freiner ou tourner. J’ai aussi ajouté le schéma docs/automate\_voiture.png pour représenter les transitions entre l’adhérence et le dérapage.
 
+#### Guerda Walid — Interface
+
+Je me suis occupé des écrans du jeu, du menu d’accueil jusqu’à l’annonce du gagnant. Avant la course, les joueurs choisissent le circuit et chacun choisit la couleur de sa voiture. Pendant la course, chaque joueur peut suivre ses tours et ses checkpoints à l’écran. Pour tester la victoire, j’ai utilisé des checkpoints provisoires et vérifié que l’écran de fin annonçait le bon joueur.
+
 ## 
 
 ## Planning
@@ -117,6 +121,17 @@ InputHandler lit les touches et GameController transmet les actions du joueur à
 
 
 &#x20; Cet ordre me permettait de tester chaque comportement avant de passer au suivant.
+
+#### Guerda Walid — Interface
+
+* Créer le menu d’accueil et l’écran de choix du circuit.
+* Les images de fond des menus et le cadre animé pour choisir parmi les trois circuits de difficultés différentes.
+* Ajouter la pause, la reprise de la course et le retour au menu.
+* Relier les touches de chaque joueur à sa voiture et afficher les repères J1 et J2.
+* Tester la fin de course avec des checkpoints provisoires, en faisant gagner J1 puis J2.
+* Afficher les tours et les checkpoints de chaque joueur, puis le nom du gagnant en fin de course.
+* Ajouter une musique pour les menus et une musique différente pour chacun des trois circuits.
+* Ajouter le choix de la couleur de chaque voiture avant le départ et réaliser le graphe d’état de l’interface.
 
 
 
