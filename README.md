@@ -32,6 +32,8 @@
 
 ## Organisation du code (MVC)
 
+[Voir le diagramme de classes UML du projet](docs/diagramme_classes.png)
+
 
 
 \- model/ : données et règles du jeu (voiture, circuit, cases)
