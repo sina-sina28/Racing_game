@@ -74,6 +74,18 @@
 
 ## Répartition du travail
 
+### Walid HERAZ (Circuit)
+
+- Conception de la structure et de l'organisation interne du système de circuits.
+- Définition de la représentation des circuits et de leurs paramètres.
+- Conception de trois cartes avec différents niveaux de difficulté.
+- Réalisation des plans des circuits sur draw.io.
+  Lien vers draw.io design EASY: https://drive.google.com/file/d/1Wmul2ludRlPE_l1mOld9Px1g22LobfxU/view?usp=sharing
+  Lien vers draw.io design Intermediate : https://drive.google.com/file/d/1kE7ujo_EGLxIpIBWpC2gsPHbYI5KgrBU/view?usp=sharing
+  Lien vers draw.io design Hard : https://drive.google.com/file/d/1EmeLsSUKkGmbVL787ZQwAiSQwaRm236B/view?usp=sharing
+- Intégration des circuits dans le jeu.
+- Débogage et correction des problèmes liés à leur implémentation.
+
 
 
 #### Ikhlef Anis : voiture
@@ -122,6 +134,22 @@ Je me suis occupé des écrans du jeu, du menu d’accueil jusqu’à l’annonc
 
 &#x20; Cet ordre me permettait de tester chaque comportement avant de passer au suivant.
 
+
+
+#### Walid HERAZ | Circuit: 
+
+- Prise en main du projet et analyse du sujet.
+- Exploration du code existant et compréhension de son architecture MVC.
+- Réflexion sur l'organisation et la structure interne des circuits.
+- Identification des paramètres et des fonctions nécessaires.
+- Conception des trois cartes : facile, intermédiaire et difficile.
+- Réalisation des plans des circuits à l'aide de draw.io.
+- Implémentation de la structure des circuits dans le jeu.
+- Intégration des différents terrains et blocs.
+- Tests du fonctionnement des circuits.
+- Débogage et correction des erreurs rencontrées.
+- Finalisation et documentation du travail réalisé.
+
 #### Guerda Walid — Interface
 
 * Créer le menu d’accueil et l’écran de choix du circuit.
@@ -155,15 +183,6 @@ Par exemple, le jeu plantait quand j’appuyais sur la touche de freinage. En su
 
 J’en ai retenu une méthode de débogage : partir d’une action précise du joueur, vérifier comment la touche est lue, puis suivre la commande jusqu’au calcul effectué dans Car.
 
-
-
-
-
-
-
-
-
-## Utilisation des outils d'IA
 
 
 ### Walid HERAZ - Partie B (Circuit): 
