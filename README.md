@@ -6,6 +6,10 @@
 
 
 
+
+
+
+
 ## Installation
 
 
@@ -14,11 +18,13 @@
 
 &#x20;  git clone https://github.com/sina-sina28/Racing\_game
 
-&#x20;  cd Racing_game
+&#x20;  cd Racing\_game
 
 2\. Installer les dépendances :
 
 &#x20;  pip install -r requirements.txt
+
+
 
 
 
@@ -30,7 +36,11 @@
 
 ## 
 
+
+
 ## Organisation du code (MVC)
+
+
 
 [Voir le diagramme de classes UML du projet](docs/diagramme_classes.png)
 
@@ -48,6 +58,10 @@
 
 
 
+
+
+
+
 ## Commandes
 
 \- Joueur 1 : Z avancer, S reculer, Q gauche, D droite, Espace objet
@@ -56,13 +70,79 @@
 
 ## 
 
+## 
+
 ## Répartition du travail
 
 
 
+#### Ikhlef Anis : voiture
 
+
+
+Je me suis occupé des commandes et de la physique de la voiture : le freinage, le frottement, la limite de vitesse, le braquage, l’adhérence, le dérapage et le boost.
+
+
+
+La logique de déplacement se trouve dans la classe Car (model/car.py). Pour gérer le dérapage, j’ai distingué l’orientation de la voiture de son vecteur vitesse, représenté par vx et vy. La voiture peut ainsi pointer dans une direction tout en glissant dans une autre. Les réglages de la physique sont regroupés dans constants.py.
+
+
+
+InputHandler lit les touches et GameController transmet les actions du joueur à la voiture, par exemple pour freiner ou tourner. J’ai aussi ajouté le schéma docs/automate\_voiture.png pour représenter les transitions entre l’adhérence et le dérapage.
+
+## 
 
 ## Planning
+
+
+
+#### Ikhlef Anis : voiture
+
+
+
+* Mettre en place le freinage, le frottement et la limite de vitesse.
+
+
+
+* Travailler sur le braquage.
+
+
+
+* Régler l’adhérence et le dérapage.
+
+
+
+* Ajouter le boost.
+
+
+
+&#x20; Cet ordre me permettait de tester chaque comportement avant de passer au suivant.
+
+
+
+## 
+
+## Utilisation des outils d'IA
+
+
+
+#### Ikhlef Anis : voiture
+
+
+
+J’ai utilisé l'IA au début pour comprendre le code fourni et organiser les étapes de développement. Il m’a surtout aidé pendant le débogage : je lui décrivais l’action effectuée dans le jeu, le résultat attendu et ce qui se passait réellement. Ses explications m’aidaient à comprendre les messages d’erreur et à savoir quelle partie du code vérifier.
+
+
+
+Par exemple, le jeu plantait quand j’appuyais sur la touche de freinage. En suivant la commande jusqu’à brake(), j’ai repéré que cette méthode appelait get\_speed(), qui n’existait pas encore dans la classe Car. J’ai ajouté cette méthode pour que le freinage puisse utiliser la vitesse de la voiture.
+
+
+
+J’en ai retenu une méthode de débogage : partir d’une action précise du joueur, vérifier comment la touche est lue, puis suivre la commande jusqu’au calcul effectué dans Car.
+
+
+
+
 
 
 
@@ -79,7 +159,4 @@ Pendant le développement, ChatGPT m’a aidé à écrire certaines lignes de co
 J’ai aussi eu envie de rendre le jeu plus personnel en ajoutant des idées qui allaient au-delà du sujet. Par exemple, j’ai eu l’idée de mettre une musique pour les menus et une musique différente pour chaque circuit. J’ai choisi moi-même les quatre morceaux, puis ChatGPT m’a aidé à les intégrer dans le jeu. J’ai ensuite testé les changements de musique, notamment au retour au menu après une pause.
 
 Enfin, j’ai utilisé ChatGPT pour générer les images de fond de l’écran d’accueil et de l’écran de choix du circuit.
-
-
-
 
